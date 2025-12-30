@@ -1,0 +1,3 @@
+--add-modules=org.junit.jupiter.api
+--add-reads com.udacity.catpoint.security=org.junit.jupiter.api
+--add-opens com.udacity.catpoint.security/com.udacity.catpoint.security=org.junit.platform.commons,org.mockito

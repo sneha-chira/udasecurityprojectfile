@@ -1,0 +1,44 @@
+-------------------------------------------------------------------------------
+Test set: com.udacity.catpoint.security.SecurityServiceTests
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 1.204 s <<< FAILURE! - in com.udacity.catpoint.security.SecurityServiceTests
+com.udacity.catpoint.security.SecurityServiceTests.alarmStatus_catDetectedWhileArmed_systemChangesToAlarm  Time elapsed: 1.103 s  <<< FAILURE!
+org.mockito.exceptions.verification.opentest4j.ArgumentsAreDifferent: 
+
+Argument(s) are different! Wanted:
+securityRepository.setAlarmStatus(ALARM);
+-> at com.udacity.catpoint.security@1.0-SNAPSHOT/com.udacity.catpoint.security.SecurityServiceTests.alarmStatus_catDetectedWhileArmed_systemChangesToAlarm(SecurityServiceTests.java:52)
+Actual invocations have different arguments:
+securityRepository.setAlarmStatus(NO_ALARM);
+-> at com.udacity.catpoint.security@1.0-SNAPSHOT/com.udacity.catpoint.security.SecurityService.setAlarmStatus(SecurityService.java:71)
+
+	at com.udacity.catpoint.security@1.0-SNAPSHOT/com.udacity.catpoint.security.SecurityServiceTests.alarmStatus_catDetectedWhileArmed_systemChangesToAlarm(SecurityServiceTests.java:52)
+
+com.udacity.catpoint.security.SecurityServiceTests.alarmStatus_sensorActivatedWhileArmed_systemChangesToAlarm  Time elapsed: 0.056 s  <<< FAILURE!
+org.mockito.exceptions.verification.opentest4j.ArgumentsAreDifferent: 
+
+Argument(s) are different! Wanted:
+securityRepository.setAlarmStatus(
+    ALARM
+);
+-> at com.udacity.catpoint.security@1.0-SNAPSHOT/com.udacity.catpoint.security.SecurityServiceTests.alarmStatus_sensorActivatedWhileArmed_systemChangesToAlarm(SecurityServiceTests.java:40)
+Actual invocations have different arguments:
+securityRepository.getArmingStatus(
+    
+);
+-> at com.udacity.catpoint.security@1.0-SNAPSHOT/com.udacity.catpoint.security.SecurityService.handleSensorActivated(SecurityService.java:79)
+securityRepository.getAlarmStatus(
+    
+);
+-> at com.udacity.catpoint.security@1.0-SNAPSHOT/com.udacity.catpoint.security.SecurityService.handleSensorActivated(SecurityService.java:82)
+securityRepository.setAlarmStatus(
+    PENDING_ALARM
+);
+-> at com.udacity.catpoint.security@1.0-SNAPSHOT/com.udacity.catpoint.security.SecurityService.setAlarmStatus(SecurityService.java:71)
+securityRepository.updateSensor(
+    com.udacity.catpoint.security.data.Sensor@64779071
+);
+-> at com.udacity.catpoint.security@1.0-SNAPSHOT/com.udacity.catpoint.security.SecurityService.changeSensorActivationStatus(SecurityService.java:110)
+
+	at com.udacity.catpoint.security@1.0-SNAPSHOT/com.udacity.catpoint.security.SecurityServiceTests.alarmStatus_sensorActivatedWhileArmed_systemChangesToAlarm(SecurityServiceTests.java:40)
+
